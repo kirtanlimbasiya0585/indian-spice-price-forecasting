@@ -41,11 +41,11 @@ COLUMN_ALIASES = {
 
 
 def _clean_currency(series: pd.Series) -> pd.Series:
-    """Strips Indian currency commas and converts price strings to numeric floats."""
+    """Strips Indian currency commas and converts price strings to numeric float64."""
     return pd.to_numeric(
         series.astype(str).str.replace(",", "", regex=False).str.strip(),
         errors="coerce",
-    )
+    ).astype("float64")
 
 
 def load_agmarknet_csv(csv_path_or_buffer) -> pd.DataFrame:
@@ -122,6 +122,9 @@ def prepare_commodity_series(
         raise ValueError(f"No rows found for commodity={commodity}, market={market}, variety={variety}")
 
     raw_obs = int(len(sub))
+    
+    for col in ["Min_Price", "Max_Price", "Modal_Price"]:
+        sub[col] = pd.to_numeric(sub[col], errors="coerce").astype("float64")
 
     # 1. Detect and repair extreme data-entry typos in Max_Price / Min_Price
     # Example in raw data: Nizamabad Turmeric 07-07-2026 Max_Price = 171,735 vs Modal = 13,540
