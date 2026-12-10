@@ -151,6 +151,8 @@ def prepare_commodity_series(
         ).astype("float64")
 
     # Aggregate any duplicate trading-date rows
-    daily = (
+   daily = (
         sub.groupby("Price_Date", as_index=True)
-        .agg({"Min_Price": "mean", "Max_Price": "mean",
+        .agg({"Min_Price": "mean", "Max_Price": "mean", "Modal_Price": "mean"})
+        .sort_index()
+    )
