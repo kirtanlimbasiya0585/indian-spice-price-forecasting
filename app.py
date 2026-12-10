@@ -88,7 +88,7 @@ def run_cached_forecast(daily_df: pd.DataFrame, horizon_days: int) -> pd.DataFra
 st.title("Machine Learning Forecasting Dashboard: Indian Agricultural Spice Export Prices")
 st.caption(
     "Amity University Online | BCA (Data Science) Major Project | "
-    "Student: Kirtan Limbasiya (A9922524000230[EL]) | Official AGMARKNET Wholesale Price Pipeline (2022-2026)"
+    "Student: Limbasiya Kirtan Manish (A9922524000230[EL]) | Official AGMARKNET Wholesale Price Pipeline (2022-2026)"
 )
 
 st.sidebar.header("1. Data Source")
@@ -193,6 +193,7 @@ with tab1:
     st.subheader("Stationarity (ADF / KPSS) & Quarterly Seasonality (ANOVA) Diagnostics")
     diag_tbl = pd.DataFrame([diag]).T.reset_index()
     diag_tbl.columns = ["Metric", "Value"]
+    diag_tbl["Value"] = diag_tbl["Value"].astype(str)
     st.dataframe(diag_tbl, use_container_width=True, hide_index=True)
 
 with tab2:
